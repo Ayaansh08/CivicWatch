@@ -4,7 +4,7 @@ import { fetchMyComplaints, fetchHistory, fetchCategories } from "./api";
 import StatusTimeline from "./StatusTimeline";
 import FeedbackPanel from "./FeedbackPanel";
 import StatusBadge from "./StatusBadge";
-import { TOKEN_KEY } from "../../config";
+import { API_URL, TOKEN_KEY } from "../../config";
 import "./citizen.css";
 
 /**
@@ -169,7 +169,7 @@ export default function MyComplaints() {
                     <div style={{ marginBottom: "12px" }}>
                       <h5>Attached Photo:</h5>
                       <img
-                        src={`http://localhost:8000${c.photo_path}`}
+                        src={`${API_URL}${c.photo_path}`}
                         alt="Complaint evidence"
                         style={{ maxWidth: "300px", maxHeight: "200px", borderRadius: "4px" }}
                       />
